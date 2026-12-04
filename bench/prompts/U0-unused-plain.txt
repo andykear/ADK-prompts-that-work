@@ -1,0 +1,1 @@
+Read only: change nothing in the file. What in this file is unused and safe to delete? Look at scripts, layouts, table occurrences, value lists, custom functions and fields. Give me a list I can work from.

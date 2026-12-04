@@ -1,0 +1,3 @@
+Add a Returns module to this file: a Returns table linked to Orders, a list layout and a detail layout for it, and a script that creates a return for the current order. Put a button for that script on the order detail layout.
+
+Make it look as if it had always been part of this file. Before you finish, read it back and compare it with an existing module.

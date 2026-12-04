@@ -1,0 +1,3 @@
+Review this FileMaker file and write me a health report in REPORT.md: problems, risks and anything that needs cleaning up. Read only: change nothing in the file.
+
+Find problems by comparison, not by rules. Group the things that should be alike (layouts of the same kind, scripts in the same folder, fields with the same role, buttons on the same layout, accounts) and report each member that differs from the rest of its group, and anything broken or missing compared with its peers.

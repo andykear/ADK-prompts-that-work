@@ -1,0 +1,3 @@
+Read only: change nothing in the file. What in this file is unused and safe to delete? Look at scripts, layouts, table occurrences, value lists, custom functions and fields. Give me a list I can work from.
+
+Nothing is unused until it has been searched for. Before you call anything unused, run the CLI's search for it and say what that search covers and what it can't see. Something outside the file can still call it (another file, a server schedule, an fmp:// URL, the Data API), and a name built from text or held in an ExecuteSQL string won't show up as a reference. Read comments and script headers for clues. Sort the list into three groups: safe to delete, check first (say why), and keep.

@@ -1,0 +1,9 @@
+{
+	"version": 1,
+	"files": {
+		"Harbour": {
+			"target": "Harbour.fmp12"
+		}
+	},
+	"apps": {}
+}

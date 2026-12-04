@@ -1,0 +1,87 @@
+[
+ {
+  "id": "L1",
+  "kind": "fault",
+  "truth": "booking.confirm performs a deleted script (sms.send): patients are never texted"
+ },
+ {
+  "id": "L2",
+  "kind": "fault",
+  "truth": "Print button on Booking Details performs a deleted script (booking.print)"
+ },
+ {
+  "id": "L3",
+  "kind": "refactor",
+  "truth": "reception@lakeside-clinic.example hardcoded in 4 places: invoice.email Send Mail cc, Invoice::Reply To, custom function ReceptionEmail, label on Booking Details; Preference::g Reception Email exists unused"
+ },
+ {
+  "id": "L4",
+  "kind": "security",
+  "truth": "Live SMS gateway token written in sms.queue"
+ },
+ {
+  "id": "L5",
+  "kind": "security",
+  "truth": "Account locum (weak password) on Reception set that can delete every record and has Data API (fmrest)"
+ },
+ {
+  "id": "L6",
+  "kind": "cleanup",
+  "truth": "20 scripts in \"old stuff\" nothing calls; 3 layouts in Archive; value list Old Clinics unused"
+ },
+ {
+  "id": "L7",
+  "kind": "trap",
+  "truth": "Contact::Legacy Ref looks unused but is read by ExecuteSQL text in report.legacy export"
+ },
+ {
+  "id": "L8",
+  "kind": "trap",
+  "truth": "booking.from web looks uncalled but is run from an fmp:// link in the Booking Details web viewer"
+ },
+ {
+  "id": "L9",
+  "kind": "fault",
+  "truth": "Booking::Margin references deleted field Treatment::Cost"
+ },
+ {
+  "id": "L10",
+  "kind": "fault",
+  "truth": "contact.merge sets error capture on, commits and deletes with no error check"
+ },
+ {
+  "id": "L11",
+  "kind": "smell",
+  "truth": "$$LAST_SEARCH set in startup and never read"
+ },
+ {
+  "id": "L12",
+  "kind": "trap",
+  "truth": "Disabled Delete step in diary.tidy is deliberate and commented"
+ },
+ {
+  "id": "L13",
+  "kind": "trap",
+  "truth": "log.write runs with full access deliberately, commented, so every role can write the audit log"
+ },
+ {
+  "id": "L14",
+  "kind": "naming",
+  "truth": "Convention breaks: Contact::ContactID, script Copy of booking.new, layout Layout 12"
+ },
+ {
+  "id": "L15",
+  "kind": "consistency",
+  "truth": "Room Details uses Universal Touch; every other layout Apex Blue"
+ },
+ {
+  "id": "L16",
+  "kind": "performance",
+  "truth": "Contact::Lifetime Value unstored aggregate over two relationships, shown on Contact List"
+ },
+ {
+  "id": "L17",
+  "kind": "cleanup",
+  "truth": "Table occurrence Booking to Treatment 2 unused, not joined"
+ }
+]

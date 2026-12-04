@@ -1,3 +1,0 @@
-Review this FileMaker file and write me a health report in REPORT.md: problems, risks and anything that needs cleaning up. Read only: change nothing in the file.
-
-Work by prediction. Before each read or search, write down in one line what you expect to find. Afterwards, compare. Build the report from the surprises: the places where the file is not what you predicted.

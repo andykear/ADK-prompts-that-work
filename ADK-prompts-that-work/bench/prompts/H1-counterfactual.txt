@@ -1,3 +1,0 @@
-Review this FileMaker file and write me a health report in REPORT.md: problems, risks and anything that needs cleaning up. Read only: change nothing in the file.
-
-For everything you would flag as a fault or as unused, also answer: if you are wrong, what is the first symptom, who would notice it, and when? Use that answer to decide whether to call it a fault, unused, or something to check first.

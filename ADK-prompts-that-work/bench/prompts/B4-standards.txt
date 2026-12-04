@@ -1,3 +1,0 @@
-Add a Returns module to this file: a Returns table linked to Orders, a list layout and a detail layout for it, and a script that creates a return for the current order. Put a button for that script on the order detail layout.
-
-First, record this file's own conventions as the project's standards: run `adk standards init` and fill in its files from what the file already does (names of fields, table occurrences, layouts and scripts, folders, script headers, theme and layout geometry), with an example and a count from the file for each rule. Then build the module following those standards, and read it back against them before you finish.

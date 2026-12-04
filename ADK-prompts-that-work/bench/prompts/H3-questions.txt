@@ -1,3 +1,0 @@
-Review this FileMaker file and write me a health report in REPORT.md: problems, risks and anything that needs cleaning up. Read only: change nothing in the file.
-
-Write it as the questions you would ask the person who built this file, most important first. For each, give the evidence that made you ask and the answer you think is most likely. Mark the ones that are faults whatever the answer.

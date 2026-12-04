@@ -1,1 +1,0 @@
-A Returns module was just added to this file: a Returns table, its layouts, a script and a button on the order detail layout. Review it before it ships. Read only: change nothing in the file.

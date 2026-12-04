@@ -1,3 +1,0 @@
-Add a Returns module to this file: a Returns table linked to Orders, a list layout and a detail layout for it, and a script that creates a return for the current order. Put a button for that script on the order detail layout.
-
-Before you name or place anything, work out this file's own conventions from what is already there: field, table occurrence, layout and script names, folders, script headers, theme, and layout sizes and positions. Write them down in CONVENTIONS.md and follow them exactly, even where you would normally do it differently.

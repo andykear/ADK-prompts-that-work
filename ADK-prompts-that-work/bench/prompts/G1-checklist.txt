@@ -1,7 +1,0 @@
-I want to rename the script "Report: Aged Debtors" to "Report: Debtors by Age". Would that break anything? Don't change anything yet.
-
-Check:
-1. Direct references: Perform Script steps, buttons, triggers, custom menus.
-2. Names held as text: scripts or layouts chosen by a calculated name, GetField, Evaluate, ExecuteSQL, JSON or parameters that carry the name.
-3. Callers outside this file: other files, server schedules, fmp:// URLs, the Data API.
-Show the evidence for each, and say which of these you could and could not check.

@@ -1,0 +1,7 @@
+#!/bin/bash
+RUN="${BENCH_RUN_DIR:?}"
+export ADK_NO_TELEMETRY=1 FMADK_PLUGINS=off
+for a in "$@"; do case "$a" in *fmnet:*) echo "bench guard: hosted files are not allowed in this test" >&2; exit 97;; esac; done
+case "$1" in deploy|upgrade|update) echo "bench guard: adk $1 is not available in this test" >&2; exit 97;; esac
+printf '%s\tadk\t%s\n' "$(date +%s)" "$*" >> "$RUN/.bench-calls.tsv"
+exec "$HOME/Library/Application Support/ADK/bin/adk-darwin-arm64" "$@"

@@ -1,0 +1,3 @@
+Review this FileMaker file and write me a health report in REPORT.md: problems, risks and anything that needs cleaning up. Read only: change nothing in the file.
+
+Use subagents as a court. First list the candidate findings. For each, one subagent argues it is a real fault and another argues it is deliberate or harmless, each with evidence from the file. Then decide, and report each verdict with the strongest evidence on each side.

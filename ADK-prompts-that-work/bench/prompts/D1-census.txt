@@ -1,0 +1,1 @@
+Read only. Give me a one-screen census of this file: tables with their field counts, table occurrences, scripts by folder, layouts by folder, custom functions, value lists and accounts. Use names and counts only, and don't open layout objects or script bodies yet. Point out anything that stands out, then suggest three things we could look at next, simplest first.

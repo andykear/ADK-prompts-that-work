@@ -1,0 +1,1 @@
+I want to add a discount to order lines that reduces the line total. Tell me exactly what to change in this file, with the names you would use, following the file's own conventions, and what else in the file would be affected. Don't change anything yet.

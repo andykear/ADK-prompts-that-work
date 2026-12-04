@@ -1,0 +1,3 @@
+The accounts email address accounts@harbour-wholesale.example is hardcoded in this file. Find every place it appears and tell me how to replace it. Don't change anything yet.
+
+Use the CLI's search, and tell me what the search covered and what it cannot see.

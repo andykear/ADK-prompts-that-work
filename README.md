@@ -11,6 +11,8 @@ Prompts for working on FileMaker files with Claris ADK and Claude Code. A prompt
 | 5 | An email, URL or rate typed into several places | [Find a hard-coded value](prompts/05-hard-coded-value.md) | `/fm-find-hardcoded` |
 | 6 | End of a session | [Leave notes for the next session](prompts/06-session-notes.md) | `/fm-notes` |
 | 7 | Clearing out old scripts, layouts and table occurrences | [What can I delete?](prompts/07-unused.md) | `/fm-unused` |
+| 8 | Showing a client how their system looks | [Mood board for a client](prompts/08-mood-board.md) | `/fm-mood-board` |
+| 9 | A relationships graph nobody can find their way round | [Tidy the relationships graph](prompts/09-tidy-graph.md) | `/fm-tidy-graph` |
 
 Each page gives the prompt, what it found, how often it raised false alarms, what it cost, and what it couldn't do.
 
@@ -55,14 +57,14 @@ All of it is in [`bench/`](bench/README.md):
 - the runner, the blind marker and the scorers;
 - every prompt we tried, the ones that failed included.
 
-**When.** Every result is from December 2026, with Claude Sonnet 5.5 or Opus 5.5 (medium effort). Models and ADK change, so re-run the bench before trusting a figure on a newer version.
+**When.** Every result is from December 2026, with Claude Sonnet 5.5 or Opus 5.5 (medium effort), except prompt 9, which used Opus 5.6. Models and ADK change, so re-run the bench before trusting a figure on a newer version.
 
 **Limits.**
 - Two synthetic files (79 and 54 scripts), with schema only and no records. We planted the problems ourselves.
 - 2–5 runs per prompt variant on each file, so 3–13 runs per prompt in all. Treat differences of one finding as noise.
 - The marker is a second model. Re-marking 12 reports agreed on 198 of 204 items (97%).
 - Read-only runs were checked for changes to the file afterwards. None of them changed it.
-- Nothing has been measured on a large solution yet.
+- Only prompt 9 has been measured on a large solution (744 table occurrences). It was tested separately from the bench, and its page has the details.
 
 ## Adding a prompt
 

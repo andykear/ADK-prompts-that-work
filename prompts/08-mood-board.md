@@ -12,11 +12,7 @@ Make a mood board of this FileMaker solution for a client: one real screen, its 
 
 The top of a board: the real screen, the file's colours, type and how it should feel.
 
-![Mood board: screen, colours, type and feel](images/08-mood-board-screen.png)
-
 Further down, one object for every named style in the theme, with its hover and pressed states.
-
-![Every named style in the theme](images/08-mood-board-styles.png)
 
 ## Notes
 

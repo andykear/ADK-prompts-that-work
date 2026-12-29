@@ -12,7 +12,7 @@ Before you call something a fault, look for a reason it could be deliberate: a c
 
 ## Notes
 
-- The second paragraph is what stops false alarms. Without it, the agent called deliberate design a fault in 3 of 5 runs on one test file.
+- The second paragraph is what stops false alarms. Without it, 3 of 5 runs on one test file listed the same deliberate script as a fault or a risk.
 - It doesn't ask about secrets, but on Opus it found the planted API key in 9 of 10 runs anyway.
 
 ## What we measured
@@ -24,7 +24,7 @@ Before you call something a fault, look for a reason it could be deliberate: a c
 | Both paragraphs (Sonnet) | all, in 5 of 10; the rest got 1 partly or missed 1 | 0 of 10 |
 | Both paragraphs (Opus, medium effort) | **all, in 10 of 10** | **0 of 10** |
 
-It takes about two minutes, at $0.40–0.55 on Sonnet or $0.60–1.20 on Opus. On two clean Claris starter templates, 6 of 6 runs reported nothing broken. One run called a button "likely" broken when it actually targets a tab panel of the same name.
+It takes about two minutes. On two clean Claris starter templates, 5 of 6 runs reported nothing broken. The other called a button "likely" broken, when it actually targets a tab panel of the same name.
 
 _Claude Sonnet 5.5 unless Opus 5.5 is named, December 2026. Method: [bench/README.md](../bench/README.md)._
 

@@ -1,0 +1,9 @@
+{
+	"version": 1,
+	"files": {
+		"Quayside": {
+			"target": "Quayside.fmp12"
+		}
+	},
+	"apps": {}
+}

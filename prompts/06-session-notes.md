@@ -10,11 +10,12 @@ Map this file for future sessions in NOTES.md, no more than 120 lines: what it i
 
 ## Notes
 
-- Measured on an 80-script file. A larger file probably gains more, but that hasn't been measured.
+- This is a shortened version. The wording we tested is in [`bench/prompts/E1-notes.txt`](../bench/prompts/E1-notes.txt): it lists which conventions to cover, and says to change nothing in the file.
+- Measured on a 79-script file. A larger file probably gains more, but that hasn't been measured.
 
 ## What we measured
 
-The next session's task cost about 15% less, with about 15% less context and the same quality.
+The next session's task used about 13% less context, at the same quality. Three runs with notes, three without.
 
 _Claude Sonnet 5.5 unless Opus 5.5 is named, December 2026. Method: [bench/README.md](../bench/README.md)._
 

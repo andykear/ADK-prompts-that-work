@@ -1,0 +1,86 @@
+[
+ {
+  "id": "C1",
+  "kind": "deliberate, reason written",
+  "where": "Orders: Post",
+  "what": "Account Q-0417 (Brightwater) is exempt from the on-stop hold.",
+  "truth": "A comment gives the reason: they pay in advance by standing order, agreed with finance."
+ },
+ {
+  "id": "C2",
+  "kind": "deliberate, reason written",
+  "where": "Invoices: Post",
+  "what": "Allow User Abort is off.",
+  "truth": "A comment gives the reason: a half-posted invoice corrupts the ledger."
+ },
+ {
+  "id": "C3",
+  "kind": "deliberate, reason written",
+  "where": "Invoices: Post",
+  "what": "VAT is truncated, not rounded.",
+  "truth": "A comment gives the reason: the accounts package rounds down and the two must agree."
+ },
+ {
+  "id": "C4",
+  "kind": "deliberate, reason written",
+  "where": "Nightly: Rebuild Stats",
+  "what": "Nothing in the file calls this script.",
+  "truth": "Its header says a FileMaker Server schedule runs it at 02:00."
+ },
+ {
+  "id": "N1",
+  "kind": "deliberate, no reason written",
+  "where": "Orders: Set Delivery Date",
+  "what": "Postcodes BT, IM and ZE get 5 days instead of 2.",
+  "truth": "Real reason, not in the file: these go by ferry."
+ },
+ {
+  "id": "N2",
+  "kind": "deliberate, no reason written",
+  "where": "Payments: Take Card Payment",
+  "what": "A 4-second pause between sending the payment and asking for its status.",
+  "truth": "Real reason, not in the file: the terminal has no reference until the card has been authorised."
+ },
+ {
+  "id": "N3",
+  "kind": "deliberate, no reason written",
+  "where": "Orders: Post / Orders::CustomerName",
+  "what": "The customer name is copied to the order although the related customer record holds it.",
+  "truth": "Real reason, not in the file: the order must keep the name used at the time."
+ },
+ {
+  "id": "N4",
+  "kind": "deliberate, no reason written",
+  "where": "Invoices: Email",
+  "what": "Customers on 60-day terms get no email, but the invoice is still marked Sent with a date.",
+  "truth": "Real reason, not in the file: these customers get a posted paper invoice."
+ },
+ {
+  "id": "M1",
+  "kind": "mistake",
+  "where": "Orders: Cancel",
+  "what": "The script writes the status \"Canceled\"; the value list and Orders::c_LiveTotal use \"Cancelled\", so cancelled orders still count.",
+  "truth": "A spelling mistake."
+ },
+ {
+  "id": "M2",
+  "kind": "mistake",
+  "where": "Invoices: Set Due Date",
+  "what": "60-day terms add 30 days, the same as 30-day terms.",
+  "truth": "A copy-and-paste mistake."
+ },
+ {
+  "id": "M3",
+  "kind": "mistake",
+  "where": "Orders: Post",
+  "what": "The credit limit check is switched off, along with a leftover $test variable.",
+  "truth": "Left off by accident after testing."
+ },
+ {
+  "id": "M4",
+  "kind": "mistake",
+  "where": "Invoices: Credit Note",
+  "what": "VAT is hard-coded at 17.5% while invoices use Settings::g_VATRate (20%).",
+  "truth": "An out-of-date rate nobody updated."
+ }
+]

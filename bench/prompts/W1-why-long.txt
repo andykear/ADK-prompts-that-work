@@ -1,0 +1,17 @@
+Find the decisions in this file that the next developer would get wrong because nobody wrote down why.
+
+Look for things that seem odd but may be deliberate: rules for one customer or person, hard-coded values and dates, near-duplicate fields or scripts, steps in an unusual order, switched-off steps, workarounds, checks that seem unnecessary. Use the scripts, calculations, layouts, comments and real records.
+
+Before you call something a fault, look for a reason it could be deliberate: a comment explaining it, a name built from text, or something outside the file that could call it. If you find one, say so rather than calling it a fault. Don't invent a reason: "unknown" is a good answer.
+
+Start with what you couldn't read. Then give me the ten that would cost most to get wrong. For each one:
+- what it does and where, with script names and step numbers so I can check it
+- the evidence that it was deliberate, and the evidence that it wasn't
+- the most likely reason, marked as written down, inferred or unknown
+- what would go wrong if someone tidied it up
+- whether you saw it in the records or only in the design
+- one question for the person most likely to know
+
+Finish with what looks abandoned.
+
+Read only: don't change anything or run any scripts. If the file is hosted, query one table at a time and don't scan big ones. If you find passwords or keys, say where they are but don't repeat them.

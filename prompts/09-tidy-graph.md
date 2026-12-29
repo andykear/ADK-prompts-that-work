@@ -1,6 +1,6 @@
 # Tidy the relationships graph
 
-When the graph has grown for years and you can't find anything on it. It changes only how the graph looks, and it works on any graph, anchor-buoy or not.
+When the graph has grown for years and you can't find anything on it. It changes only how the graph looks, and it works with or without anchor-buoy.
 
 ## The prompt
 

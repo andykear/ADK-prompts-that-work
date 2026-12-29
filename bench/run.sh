@@ -8,7 +8,7 @@ EXP=$1; VAR=$2; N=$3; PF=$4; MODEL=${5:-sonnet}; PROJ=${6:-$B/projects/harbour}
 R="$B/runs/$EXP/$VAR-$MODEL${EFFORT:+-$EFFORT}-$N"
 rm -rf "$R"; mkdir -p "$R"
 cp -R "$PROJ/." "$R/"; rm -f "$R"/.bench-*
-case "$PROJ" in *lakeside*) cp "$B/test-files/Lakeside.fmp12" "$R/";; *) cp "$B/test-files/Harbour.fmp12" "$R/";; esac
+case "$PROJ" in *breakwater*) cp "$B/test-files/Breakwater.fmp12" "$R/";; *quayside*) cp "$B/test-files/Quayside.fmp12" "$R/";; *lakeside*) cp "$B/test-files/Lakeside.fmp12" "$R/";; *) cp "$B/test-files/Harbour.fmp12" "$R/";; esac
 cp "$PF" "$R/.bench-prompt.txt"
 cd "$R"
 export BENCH_RUN_DIR="$R" PATH="$B/guard:$PATH" FMADK_PLUGINS=off ADK_NO_TELEMETRY=1 FMADK_NO_ANALYTICS=1

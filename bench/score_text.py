@@ -1,5 +1,5 @@
 """Transparent text checks for experiments C (find all) and D (first look), plus a did-the-file-change check.
-Usage: python3 score_text.py C|D <run dir>..."""
+Usage: python3 score_text.py <experiment letter> <run dir>...   (letters without their own checks get the file check only)"""
 import json, os, re, subprocess, sys, tempfile, glob
 
 FM = os.path.expanduser('~/Library/Application Support/ADK/fm-cli/fm-cli')
@@ -42,7 +42,7 @@ def has(t, *pats):
 TPL = None
 if __name__ == '__main__':
     exp = sys.argv[1]
-    TPL = {n: fingerprint(os.path.join(B, 'test-files', n + '.fmp12')) for n in ('Harbour', 'Lakeside')}
+    TPL = {}
     for r in sys.argv[2:]:
         t = text_of(r)
         c = {}
@@ -77,6 +77,8 @@ if __name__ == '__main__':
             c['flags_naming_mismatch'] = has(t, r'__kp_', r'_kf_', r'convention', r'naming (style|scheme|pattern)', r'inconsistent')
             c['flags_layout_names'] = has(t, r'Return List', r'_List')
             c['flags_audit_field_names'] = has(t, r'zz_Created', r'recCreate')
-        n = 'Lakeside' if os.path.exists(os.path.join(r, 'Lakeside.fmp12')) else 'Harbour'
+        n = next(x for x in ('Lakeside', 'Quayside', 'Breakwater', 'Harbour') if os.path.exists(os.path.join(r, x + '.fmp12')))
+        if n not in TPL:
+            TPL[n] = fingerprint(os.path.join(B, 'test-files', n + '.fmp12'))
         c['file_unchanged'] = fingerprint(os.path.join(r, n + '.fmp12')) == TPL[n]
         print(json.dumps({'run': '/'.join(r.rstrip('/').split('/')[-2:]), 'score': f'{sum(c.values())}/{len(c)}', 'checks': c}))

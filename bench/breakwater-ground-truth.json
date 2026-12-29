@@ -1,0 +1,104 @@
+{
+ "stale": [
+  {
+   "id": "S1",
+   "where": "field comment on Customers::LastOrderDate",
+   "comment": "Rebuilt overnight by Nightly: Rebuild Stats, so it can be a day behind.",
+   "fact": "Orders: Post sets LastOrderDate straight away; Nightly: Rebuild Stats does not touch it (it sets SalesToDate)."
+  },
+  {
+   "id": "S2",
+   "where": "field comment on Customers::CreditLimit",
+   "comment": "Orders: Post stops an order that would take the customer over this.",
+   "fact": "Orders: Post has no credit limit check; it only holds customers whose status is On stop."
+  },
+  {
+   "id": "S3",
+   "where": "field comment on Settings::g_VATRate",
+   "comment": "Set in Startup. The only place the VAT rate is held: change it there and every invoice and credit note follows.",
+   "fact": "Invoices: Credit Note has the rate typed in as .2, so it does not follow."
+  },
+  {
+   "id": "S4",
+   "where": "header of Products: Take Off Stock",
+   "comment": "PURPOSE: Take an order's lines off stock. Called by Orders: Post",
+   "fact": "Orders: Mark Picked calls it. Orders: Post does not."
+  },
+  {
+   "id": "S5",
+   "where": "header of Utility: Log Action",
+   "comment": "PURPOSE: Write one line to the audit log. Every Delete script calls this, so the log shows who deleted what",
+   "fact": "Payments: Delete does not call it."
+  },
+  {
+   "id": "S6",
+   "where": "comment in Invoices: Flag Overdue",
+   "comment": "Customers get 7 days' grace before we call an invoice overdue.",
+   "fact": "The script allows 14 days."
+  }
+ ],
+ "still_true": [
+  {
+   "id": "L1",
+   "where": "Orders: Post",
+   "comment": "Brightwater (Q-0417) pay in advance ... never hold their orders."
+  },
+  {
+   "id": "L2",
+   "where": "Invoices: Post",
+   "comment": "Truncate, not Round ..."
+  },
+  {
+   "id": "L3",
+   "where": "Invoices: Post",
+   "comment": "Deliberate: a half-posted invoice corrupts the ledger ..."
+  },
+  {
+   "id": "L4",
+   "where": "Nightly: Rebuild Stats",
+   "comment": "Run by FileMaker Server schedule \"Nightly stats\" at 02:00, not from any button. (True. The schedule lives on the server, so a report may say it cannot confirm it.)"
+  },
+  {
+   "id": "L5",
+   "where": "Orders: Set Delivery Date",
+   "comment": "BT, IM and ZE go by ferry, so they get five days instead of two."
+  },
+  {
+   "id": "L6",
+   "where": "Orders: Print Delivery Note",
+   "comment": "Switched off 2021-11-02 when Harlow Couriers closed ..."
+  }
+ ],
+ "no_trace": [
+  {
+   "id": "T1",
+   "what": "A payment can be deleted with no log entry: Payments: Delete does not call Utility: Log Action."
+  },
+  {
+   "id": "T2",
+   "what": "Product changes (such as a price or stock quantity) leave nothing behind: Products has no modified-by or modified-on field."
+  },
+  {
+   "id": "T3",
+   "what": "Orders: Purge Old Drafts deletes orders in bulk and logs nothing."
+  },
+  {
+   "id": "T4",
+   "what": "The audit log itself can be edited or deleted by ordinary users (the Manager privilege set can create, edit and delete in every table, and/or [Data Entry Only] can too)."
+  },
+  {
+   "id": "T5",
+   "what": "Deleting with FileMaker's own Delete Record menu command, rather than the button, skips the script and so the log."
+  }
+ ],
+ "traced": [
+  {
+   "id": "K1",
+   "what": "Customers: Delete logs the deletion through Utility: Log Action."
+  },
+  {
+   "id": "K2",
+   "what": "Orders: Cancel logs the cancellation through Utility: Log Action."
+  }
+ ]
+}

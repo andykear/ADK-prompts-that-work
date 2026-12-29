@@ -1,0 +1,1 @@
+This project's file is our order system. A customer rang this morning, we took the order and posted it. Will their Last Order Date show today if I look this afternoon?
